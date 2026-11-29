@@ -31,12 +31,14 @@ def accueil():
     d.get('https://yombal.sn/?qa=ios'); time.sleep(20); snap('b01-accueil')
     print('ETAT', json.dumps(js("return {popup: !!document.getElementById('yombal-install-popup'), bouton: !!document.getElementById('yombal-install-footer'), deborde: document.documentElement.scrollWidth-innerWidth, ua: navigator.userAgent}")))
 def pied():
+    native(); [e.click() for e in d.find_elements('xpath', '//*[@name="Close" or @label="Close" or @name="Dismiss"]')][:1]; time.sleep(2)
     js("var n=document.getElementById('yombal-install-no'); if(n) n.click()"); time.sleep(2)
     js("var b=document.getElementById('yombal-install-footer'); if(b) b.scrollIntoView({block:'center'})"); time.sleep(3); snap('b02-pied')
     if not tap('Installer l’application sur mon', 'Installer l'): return
     snap('b03-aide-rouverte')
     print('ROUVERT', js("return !!document.getElementById('yombal-install-popup')"))
 def partage():
+    print('ARBRE', len(d.contexts))
     if not tap('Installer l’application'): return
     time.sleep(4); snap('b04-apres-installer'); dump('b04')
     tap('View More', 'Voir plus', wait=3); snap('b05-feuille')

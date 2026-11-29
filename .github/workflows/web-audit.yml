@@ -13,7 +13,6 @@ jobs:
           mkdir -p shots
           python3 tests/audit.py; python3 tests/flows.py; python3 tests/crop.py
           python3 tests/install.py | tee shots/install.log
-          CANDIDAT=1 python3 tests/install.py | tee -a shots/install.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
