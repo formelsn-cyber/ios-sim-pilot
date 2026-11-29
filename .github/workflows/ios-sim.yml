@@ -25,7 +25,7 @@ jobs:
       - name: Run scenario
         run: |
           mkdir -p shots
-          ./venv/bin/python act2.py || true
+          ./venv/bin/python act3.py 2>&1 | tee shots/scenario.log || true
           tail -40 appium.log > shots/appium-tail.log || true
       - uses: actions/upload-artifact@v4
         if: always()
